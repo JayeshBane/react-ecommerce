@@ -5,6 +5,7 @@ import "./HomePage.css";
 const HomePage = () => {
   return (
     <>
+      <link rel="icon" href="/home-favicon.png" />
       <title>Ecommerce Project</title>
 
       <Header />

@@ -6,6 +6,7 @@ import "./checkout-header.css";
 const CheckoutPage = () => {
   return (
     <>
+      <link rel="icon" href="/cart-favicon.png" />
       <title>Checkout</title>
 
       <div className="checkout-header">

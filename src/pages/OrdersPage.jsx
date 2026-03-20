@@ -5,6 +5,7 @@ import "./OrdersPage.css";
 const OrdersPage = () => {
   return (
     <>
+      <link rel="icon" href="/orders-favicon.png" />
       <title>Orders</title>
 
       <Header />
