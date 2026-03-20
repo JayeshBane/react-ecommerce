@@ -1,8 +1,8 @@
-import { Header } from "../components/Header";
+import Header from "../components/Header";
 
 import "./NotFoundPage.css";
 
-export function NotFoundPage() {
+const NotFoundPage = () => {
   return (
     <>
       {/* You can choose whatever title and favicon you want. */}
@@ -15,4 +15,6 @@ export function NotFoundPage() {
       <div className="not-found-message">Page not found</div>
     </>
   );
-}
+};
+
+export default NotFoundPage;
