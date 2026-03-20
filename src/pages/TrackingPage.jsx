@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import Header from "../components/Header";
 
 import "./TrackingPage.css";
@@ -5,18 +6,19 @@ import "./TrackingPage.css";
 const TrackingPage = () => {
   return (
     <>
+      <link rel="icon" href="/tracking-favicon.png" />
       <title>Tracking</title>
 
       <Header />
 
       <div className="tracking-page">
         <div className="order-tracking">
-          <a
+          <Link
             className="back-to-orders-link link-primary"
             href="/orders"
           >
             View all orders
-          </a>
+          </Link>
 
           <div className="delivery-date">
             Arriving on Monday, June 13
