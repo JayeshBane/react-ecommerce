@@ -6,6 +6,14 @@ import "./HomePage.css";
 import CheckmarkIcon from "../assets/images/icons/checkmark.png";
 
 const HomePage = () => {
+  fetch("http://localhost:3000/api/products")
+    .then((res) => {
+      return res.json();
+    })
+    .then((data) => {
+      console.log(data);
+    });
+
   return (
     <>
       <link rel="icon" href="/home-favicon.png" />
