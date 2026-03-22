@@ -6,7 +6,11 @@ import CheckoutLockIcon from "../../assets/images/icons/checkout-lock-icon.png";
 import Logo from "../../assets/images/logo.png";
 import MobileLogo from "../../assets/images/mobile-logo.png";
 
-const CheckoutHeader = () => {
+const CheckoutHeader = ({ cart }) => {
+  let totalQuantity = 0;
+  cart.forEach((cartItem) => {
+    totalQuantity += cartItem.quantity;
+  });
   return (
     <>
       <div className="checkout-header">
@@ -21,7 +25,7 @@ const CheckoutHeader = () => {
           <div className="checkout-header-middle-section">
             Checkout (
             <a className="return-to-home-link" href="/">
-              3 items
+              {totalQuantity} items
             </a>
             )
           </div>
