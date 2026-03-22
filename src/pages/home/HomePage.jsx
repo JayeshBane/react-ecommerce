@@ -10,9 +10,14 @@ const HomePage = ({ cart }) => {
   const [products, setProducts] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3000/api/products").then((res) => {
+    const getHomeData = async () => {
+      const res = await axios.get(
+        "http://localhost:3000/api/products",
+      );
       setProducts(res.data);
-    });
+    };
+
+    getHomeData();
   }, []);
 
   return (
