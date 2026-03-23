@@ -8,6 +8,14 @@ const CartItemDetails = ({ cartItem, loadCart }) => {
   const [quantity, setQuantity] = useState(cartItem.quantity);
 
   const updateQuantity = async () => {
+    if (isUpdatingQuantity) {
+      await axios.put(`/api/cart-items/${cartItem.productId}`, {
+        quantity: Number(quantity),
+      });
+
+      await loadCart();
+    }
+
     setIsUpdatingQuantity(!isUpdatingQuantity);
   };
 
