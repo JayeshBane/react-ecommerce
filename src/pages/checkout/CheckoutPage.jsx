@@ -7,7 +7,7 @@ import PaymentSummary from "./PaymentSummary";
 
 import "./CheckoutPage.css";
 
-const CheckoutPage = ({ cart }) => {
+const CheckoutPage = ({ cart, loadCart }) => {
   const [deliveryOptions, setDeliveryOptions] = useState([]);
   const [paymentSummary, setPaymentSummary] = useState(null);
 
@@ -25,7 +25,7 @@ const CheckoutPage = ({ cart }) => {
     };
 
     fetchCheckoutData();
-  }, []);
+  }, [cart]);
 
   return (
     <>
@@ -41,6 +41,7 @@ const CheckoutPage = ({ cart }) => {
           <OrderSummary
             cart={cart}
             deliveryOptions={deliveryOptions}
+            loadCart={loadCart}
           />
 
           <PaymentSummary paymentSummary={paymentSummary} />
