@@ -37,6 +37,10 @@ const TrackingPage = ({ cart }) => {
 
   if (progress > 100) progress = 100;
 
+  const isPreparing = progress < 33;
+  const isShipped = progress >= 33 && progress < 100;
+  const isDelivered = progress === 100;
+
   return (
     <>
       <link rel="icon" href="/tracking-favicon.png" />
@@ -74,11 +78,21 @@ const TrackingPage = ({ cart }) => {
           />
 
           <div className="progress-labels-container">
-            <div className="progress-label">Preparing</div>
-            <div className="progress-label current-status">
+            <div
+              className={`progress-label ${isPreparing && "current-status"}`}
+            >
+              Preparing
+            </div>
+            <div
+              className={`progress-label ${isShipped && "current-status"}`}
+            >
               Shipped
             </div>
-            <div className="progress-label">Delivered</div>
+            <div
+              className={`progress-label ${isDelivered && "current-status"}`}
+            >
+              Delivered
+            </div>
           </div>
 
           <div className="progress-bar-container">
