@@ -28,6 +28,15 @@ const TrackingPage = ({ cart }) => {
     return orderProduct.productId === productId;
   });
 
+  const totalDeliveryTimeMs =
+    orderProduct.estimatedDeliveryTimeMs - order.orderTimeMs;
+
+  const timePassedMs = dayjs().valueOf() - order.orderTimeMs;
+
+  let progress = (timePassedMs / totalDeliveryTimeMs) * 100;
+
+  if (progress > 100) progress = 100;
+
   return (
     <>
       <link rel="icon" href="/tracking-favicon.png" />
@@ -45,7 +54,7 @@ const TrackingPage = ({ cart }) => {
           </Link>
 
           <div className="delivery-date">
-            Arriving on{" "}
+            {progress === 100 ? "Delivered" : "Arriving"} on{" "}
             {dayjs(orderProduct.estimatedDeliveryTimeMs).format(
               "dddd, MMMM D",
             )}
@@ -73,7 +82,10 @@ const TrackingPage = ({ cart }) => {
           </div>
 
           <div className="progress-bar-container">
-            <div className="progress-bar"></div>
+            <div
+              className="progress-bar"
+              style={{ width: `${progress}%` }}
+            ></div>
           </div>
         </div>
       </div>
