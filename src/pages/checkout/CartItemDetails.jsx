@@ -23,6 +23,15 @@ const CartItemDetails = ({ cartItem, loadCart }) => {
     setQuantity(e.target.value);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      updateQuantity();
+    } else if (e.key === "Escape") {
+      setQuantity(cartItem.quantity);
+      setIsUpdatingQuantity(false);
+    }
+  };
+
   const deleteCartItem = async () => {
     await axios.delete(`/api/cart-items/${cartItem.productId}`);
 
@@ -47,6 +56,7 @@ const CartItemDetails = ({ cartItem, loadCart }) => {
                 className="quantity-input"
                 value={quantity}
                 onChange={handleQuantityChange}
+                onKeyDown={handleKeyDown}
               />
             ) : (
               <span className="quantity-label">
