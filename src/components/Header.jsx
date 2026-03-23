@@ -1,4 +1,5 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
+import { useState } from "react";
 
 import "./Header.css";
 
@@ -8,6 +9,17 @@ import LogoWhite from "../assets/images/logo-white.png";
 import MobileLogoWhite from "../assets/images/mobile-logo-white.png";
 
 const Header = ({ cart }) => {
+  const [searchText, setSearchText] = useState("");
+  const navigate = useNavigate();
+
+  const handleSearchTextChange = (e) => {
+    setSearchText(e.target.value);
+  };
+
+  const searchProducts = async () => {
+    navigate(`/?search=${searchText}`);
+  };
+
   let totalQuantity = 0;
   cart.forEach((cartItem) => {
     totalQuantity += cartItem.quantity;
@@ -27,9 +39,11 @@ const Header = ({ cart }) => {
             className="search-bar"
             type="text"
             placeholder="Search"
+            value={searchText}
+            onChange={handleSearchTextChange}
           />
 
-          <button className="search-button">
+          <button className="search-button" onClick={searchProducts}>
             <img className="search-icon" src={SearchIcon} />
           </button>
         </div>
