@@ -5,9 +5,14 @@ import { formatMoney } from "../../utils/money";
 
 const CartItemDetails = ({ cartItem, loadCart }) => {
   const [isUpdatingQuantity, setIsUpdatingQuantity] = useState(false);
+  const [quantity, setQuantity] = useState(cartItem.quantity);
 
   const updateQuantity = async () => {
     setIsUpdatingQuantity(!isUpdatingQuantity);
+  };
+
+  const handleQuantityChange = (e) => {
+    setQuantity(e.target.value);
   };
 
   const deleteCartItem = async () => {
@@ -29,7 +34,12 @@ const CartItemDetails = ({ cartItem, loadCart }) => {
           <span>
             Quantity:{" "}
             {isUpdatingQuantity ? (
-              <input type="text" className="quantity-input" />
+              <input
+                type="text"
+                className="quantity-input"
+                value={quantity}
+                onChange={handleQuantityChange}
+              />
             ) : (
               <span className="quantity-label">
                 {cartItem.quantity}
