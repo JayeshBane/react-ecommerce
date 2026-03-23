@@ -7,21 +7,21 @@ import Product from "./Product";
 vi.mock("axios");
 
 describe("Product component", () => {
+  const product = {
+    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
+    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
+    rating: {
+      stars: 4.5,
+      count: 87,
+    },
+    priceCents: 1090,
+    keywords: ["socks", "sports", "apparel"],
+  };
+
+  const loadCart = vi.fn();
+
   it("displays the product details correctly", () => {
-    const product = {
-      id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-      image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-      name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-      rating: {
-        stars: 4.5,
-        count: 87,
-      },
-      priceCents: 1090,
-      keywords: ["socks", "sports", "apparel"],
-    };
-
-    const loadCart = vi.fn();
-
     render(<Product product={product} loadCart={loadCart} />);
 
     expect(
@@ -43,34 +43,20 @@ describe("Product component", () => {
 
     expect(screen.getByText("87")).toBeInTheDocument();
   });
-});
 
-it("adds a product to the cart", async () => {
-  const product = {
-    id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-    rating: {
-      stars: 4.5,
-      count: 87,
-    },
-    priceCents: 1090,
-    keywords: ["socks", "sports", "apparel"],
-  };
+  it("adds a product to the cart", async () => {
+    render(<Product product={product} loadCart={loadCart} />);
 
-  const loadCart = vi.fn();
+    const user = userEvent.setup();
 
-  render(<Product product={product} loadCart={loadCart} />);
+    const addToCartButton = screen.getByTestId("add-to-cart-button");
 
-  const user = userEvent.setup();
+    await user.click(addToCartButton);
 
-  const addToCartButton = screen.getByTestId("add-to-cart-button");
-
-  await user.click(addToCartButton);
-
-  expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
-    productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
-    quantity: 1,
+    expect(axios.post).toHaveBeenCalledWith("/api/cart-items", {
+      productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+      quantity: 1,
+    });
+    expect(loadCart).toHaveBeenCalled();
   });
-  expect(loadCart).toHaveBeenCalled();
 });
