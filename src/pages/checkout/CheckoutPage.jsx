@@ -13,18 +13,24 @@ const CheckoutPage = ({ cart, loadCart }) => {
 
   useEffect(() => {
     const fetchCheckoutData = async () => {
-      let res = await axios.get(
+      const res = await axios.get(
         "/api/delivery-options?expand=estimatedDeliveryTime",
       );
 
       setDeliveryOptions(res.data);
+    };
 
-      res = await axios.get("/api/payment-summary");
+    fetchCheckoutData();
+  }, []);
+
+  useEffect(() => {
+    const fetchPaymentSummaryData = async () => {
+      const res = await axios.get("/api/payment-summary");
 
       setPaymentSummary(res.data);
     };
 
-    fetchCheckoutData();
+    fetchPaymentSummaryData();
   }, [cart]);
 
   return (
