@@ -110,13 +110,16 @@
 }
 
 .checkout-page .product-price {
-
   font-weight: 700;
   margin-bottom: 5px;
 }
 
 .checkout-page .product-quantity .link-primary {
   margin-left: 3px;
+}
+
+.quantity-input {
+  width: 30px;
 }
 
 @media (max-width: 1000px) {
@@ -152,7 +155,6 @@
 }
 
 .checkout-page .delivery-option-date {
-
   font-weight: 500;
   margin-bottom: 3px;
 }
