@@ -1,4 +1,4 @@
-import { NavLink, useNavigate } from "react-router";
+import { NavLink, useNavigate, useSearchParams } from "react-router";
 import { useState } from "react";
 
 import "./Header.css";
@@ -9,7 +9,10 @@ import LogoWhite from "../assets/images/logo-white.png";
 import MobileLogoWhite from "../assets/images/mobile-logo-white.png";
 
 const Header = ({ cart }) => {
-  const [searchText, setSearchText] = useState("");
+  const [searchParams] = useSearchParams();
+  const search = searchParams.get("search");
+
+  const [searchText, setSearchText] = useState(search || "");
   const navigate = useNavigate();
 
   const handleSearchTextChange = (e) => {
